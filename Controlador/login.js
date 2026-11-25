@@ -1,4 +1,4 @@
-const formulario = document.getElementById('formLogin'); // Coincide con el id="formLogin" del HTML
+const formulario = document.getElementById('formLogin');
 
 if (formulario) {
     let mensaje = document.getElementById('mensajeLogin');
@@ -14,7 +14,7 @@ if (formulario) {
 
         const boton = formulario.querySelector('button[type="submit"]');
 
-        boton.disabled = true;
+        if (boton) boton.disabled = true;
         mensaje.textContent = '';
 
         try {
@@ -24,22 +24,27 @@ if (formulario) {
                 body: JSON.stringify(Object.fromEntries(new FormData(formulario).entries())),
             });
 
-            const resultado = await respuesta.json();
+            let resultado;
+            try {
+                resultado = await respuesta.json();
+            } catch {
+                throw new Error(`El servidor respondió con código HTTP ${respuesta.status}`);
+            }
 
             if (!resultado.success) {
-                mensaje.textContent = resultado.message || 'No fue posible iniciar sesion. Por favor, verifica tus credenciales.';
+                mensaje.textContent = resultado.error || resultado.message || 'No fue posible iniciar sesion. Por favor, verifica tus credenciales.';
                 return;
             }
 
             localStorage.setItem('logueado', 'true');
-            localStorage.setItem('rol', resultado.rol);
-            localStorage.setItem('nombre', resultado.nombre);
-            window.location.href = 'Dashboard.html';
+            localStorage.setItem('rol', resultado.rol || 'Asociado');
+            localStorage.setItem('nombre', resultado.nombre || 'Asociado');
+            window.location.href = 'dashboard.html';
         } catch (error) {
             console.error('Error al iniciar sesion:', error);
-            mensaje.textContent = 'Ocurrió un error al intentar iniciar sesión.';
+            mensaje.textContent = error.message || 'Ocurrió un error al intentar iniciar sesión.';
         } finally {
-            boton.disabled = false;
+            if (boton) boton.disabled = false;
         }
     });
 }

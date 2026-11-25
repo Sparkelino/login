@@ -1,6 +1,6 @@
 <?php
 
-require_once _DIR_ . '/../Config/conexion.php';
+require_once __DIR__ . '/../Config/conexion.php';
 
 class actividad{
 
@@ -13,13 +13,14 @@ class actividad{
     }
 
     public function obtenerActividades(){
-        $sql = "SELECT * FROM actividades ORDER BY fechaEnvento ASC";
+        $sql = "SELECT * FROM actividades ORDER BY fechaEvento ASC";
         $consulta = $this->conexion->prepare($sql);
+        $consulta->execute();
         return $consulta->fetchAll();
     }
 
 
-    public function guardar(){
+    public function guardar($datos){
         $sql = "INSERT INTO actividades (nombreActividad, fechaEvento, municipio) 
                 VALUES (:nombreActividad, :fechaEvento, :municipio)";
         $consulta = $this->conexion->prepare($sql);
@@ -40,7 +41,7 @@ class actividad{
 
     public function editar($datos)
     {
-        $sql = "UPDATE actividades SET nombreActividad = :nombreActividad, fechaEvento = :fechaEvento, municipio = :municipio, totalRecaudado WHERE idActividad = :idActividad";
+        $sql = "UPDATE actividades SET nombreActividad = :nombreActividad, fechaEvento = :fechaEvento, municipio = :municipio, totalRecaudado = :totalRecaudado WHERE idActividad = :idActividad";
         $consulta = $this->conexion->prepare($sql);
         return $consulta->execute([
             ':nombreActividad' => $datos['nombreActividad'],

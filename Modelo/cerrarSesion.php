@@ -29,5 +29,5 @@ session_destroy();
 //comando para eliminar lo que ya tenias en la cookie, todos los datos asociados en el actual servidor 
 
 echo json_encode([
-    "sucess" => true,
-])
+    "success" => true,
+]);

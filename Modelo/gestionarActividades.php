@@ -86,7 +86,7 @@ try {
             $datos["idActividad"]= validarId($datos["idActividad"] ?? null);
             $datos = array_merge($datos, validarActividad($datos));
 
-            if ($actividad->editar($datos)) {
+            if (!$actividad->editar($datos)) {
                 http_response_code(404);
                 throw new Exception("No se encontró la actividad");
             }

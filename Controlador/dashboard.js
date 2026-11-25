@@ -11,11 +11,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
     document.getElementById('NombreUsuario').textContent = nombre;
 
-    if (rol === 'Administrador') {
-        document.getElementById('TarjetasAdministrador').classList.remove('d-none');
+    if (rol === 'admin') {
+        document.getElementById('tarjetasadministrador').classList.remove('d-none');
         document.getElementById('TarjetaAsociados').classList.add('d-none');
     }else{
-        document.getElementById('TarjetasAdministrador').classList.add('d-none');
+        document.getElementById('tarjetasadministrador').classList.add('d-none');
         document.getElementById('TarjetaAsociados').classList.remove('d-none');  
     }
 });
