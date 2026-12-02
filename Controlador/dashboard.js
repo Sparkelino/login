@@ -5,7 +5,7 @@ document.addEventListener('DOMContentLoaded', () => {
         window.location.href = '../Vista/login.html';
         return;
     }
-
+//actualizacion
     const nombre = localStorage.getItem('nombre');
     const rol = localStorage.getItem('rol');
 

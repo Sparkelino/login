@@ -14,7 +14,7 @@ header("Content-Type: application/json; charset=utf-8");
 session_start();
 //$_SESSION es un array o crea un array
 $_SESSION = [];
-
+//
 //eliminar correctamente la cookie de sesion del navegador durante el proceso de cierre de sesion
 if (ini_get("session.use_cookies")) { //Comprueba si la configuracion del servidor tiene habilitados el uso de cookies para gestionar las sesiones 
     $params = session_get_cookie_params(); //obtiene un array con los parametros de seguridad 

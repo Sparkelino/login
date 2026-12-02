@@ -16,6 +16,7 @@ formulario.addEventListener("submit", async function (event) {
         mensaje.textContent = "Las contraseñas no coinciden.";
         return;
     }
+    //actualizacion
     asociado.Contraseña = asociado.contrasena;
     delete asociado.contrasena;
     delete asociado.confirmarContrasena;

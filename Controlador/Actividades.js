@@ -48,6 +48,7 @@ async function cargarActividades() {
     }
 }
 
+//actualizacion
 function mostrarActividades() {
     listaActividades.replaceChildren();
 
